@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>💘 Valentine?</title>
+  <style>
+    body {
+      background: pink;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 120px;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 40px;
+    }
+
+    button {
+      font-size: 1.5rem;
+      padding: 12px 24px;
+      margin: 20px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    #yes {
+      transform: scale(1);
+    }
+
+    #no {
+      transform: scale(1);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Will you be my Valentine? 💖</h1>
+
+  <button id="yes" onclick="yes()">Yes 💘</button>
+  <button id="no" onclick="shrinkNo()">No 😢</button>
+
+  <script>
+    let yesScale = 1;
+    let noScale = 1;
+
+    function yes() {
+      alert("YAY!!! 💕 Best decision ever!");
+    }
+
+    function shrinkNo() {
+      yesScale += 0.2;
+      noScale -= 0.15;
+
+      if (noScale < 0.3) {
+        noScale = 0.3;
+      }
+
+      document.getElementById("yes").style.transform =
+        `scale(${yesScale})`;
+      document.getElementById("no").style.transform =
+        `scale(${noScale})`;
+    }
+  </script>
+
+</body>
+</html>
